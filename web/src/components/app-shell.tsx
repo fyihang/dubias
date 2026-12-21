@@ -200,6 +200,10 @@ export function AppShell({ detect }: { detect: ReactNode }) {
           {t('app.footer')}{' '}
           <a href={docsHref(locale, 'disclaimer')} className="underline underline-offset-2 hover:text-foreground">{t('app.disclaimer')}</a>
         </p>
+        <p className="mt-1">
+          Operated by{' '}
+          <a href="https://occ.top/posts/dubias-occ-version/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-foreground">OCC.TOP</a>
+        </p>
         <p className="fp-mono mt-1">
           BUILD{commit && <> <a href={`${REPOSITORY_URL}/commit/${commit}`} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">{commit}</a></>}
           {' ('}
