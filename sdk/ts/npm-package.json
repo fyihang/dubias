@@ -6,10 +6,10 @@
   "homepage": "https://lm.ikale.io",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ikaleio/dubias.git"
+    "url": "git+https://github.com/fyihang/dubias.git"
   },
   "bugs": {
-    "url": "https://github.com/Ikaleio/dubias/issues"
+    "url": "https://github.com/fyihang/dubias/issues"
   },
   "exports": {
     ".": {

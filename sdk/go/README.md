@@ -5,7 +5,7 @@ Go SDK for lmfpd, which identifies the language model behind a reply from the nu
 Documentation: https://lm.ikale.io/docs/en/sdk
 
 ```sh
-go get github.com/Ikaleio/dubias/sdk/go@latest
+go get github.com/fyihang/dubias/sdk/go@latest
 ```
 
 The module needs Go 1.23 or later. It uses `github.com/klauspost/compress` for zstd. Shortlist ranking runs in pure Go. Reuse the detector to retain the reference features and the latest shortlist fit. Versions 0.2.1 and earlier remain under the old module path `github.com/Ikaleio/lm-detector/sdk/go`. When upgrading from those versions, update the import path.

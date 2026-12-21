@@ -210,7 +210,7 @@ npm login
 bun run build:cli
 cd dist/fpd
 npm publish --access public --tag latest
-npm trust github lmfpd --repo Ikaleio/dubias \
+npm trust github lmfpd --repo fyihang/dubias \
   --file publish-cli.yml --allow-publish --yes
 ```
 

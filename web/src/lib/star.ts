@@ -1,4 +1,4 @@
-export const REPOSITORY_URL = 'https://github.com/Ikaleio/dubias'
+export const REPOSITORY_URL = 'https://github.com/fyihang/dubias'
 const ANSWER_KEY = 'fingerpoint-star-prompt-v1'
 const DECLINE_PERIOD = 7 * 24 * 60 * 60 * 1000
 
