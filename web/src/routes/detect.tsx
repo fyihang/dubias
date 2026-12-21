@@ -12,9 +12,7 @@ import { downloadBytes, downloadFraction, ProgressCells } from '@/components/det
 import { useDetectorDownload } from '@/lib/detector'
 import { Segmented } from '@/components/segmented'
 import { RecentModels } from '@/components/recent-models'
-import { ManualPoll, offerManualPoll, type ManualAnswer } from '@/components/manual-poll'
 import { ResultPanel } from '@/components/result-panel'
-import { SponsorLink } from '@/components/sponsor-link'
 import { SampleCard, SampleStrip, isBusyState, type Mode, type SampleUI } from '@/components/sample-card'
 import { TokenizerCard, TokenizerDetails, TokenizerStripButton } from '@/components/tokenizer-panel'
 import { useI18n } from '@/i18n'
@@ -24,9 +22,6 @@ import { describeError } from '@/lib/errors'
 import { exportResultImage } from '@/lib/export-image'
 import { useMotionPreset } from '@/lib/motion'
 import { useModelMatchCelebration } from '@/lib/use-model-match-celebration'
-import { trackDetection, trackEvent } from '@/lib/telemetry'
-import { apiHostname, apiStatsEnabled } from '@/lib/detection-stats'
-import { SITE_PROXY } from '@/lib/route'
 import { useTokenizerProbe } from '@/lib/use-tokenizer-probe'
 import { useConnectionRoute } from '@/lib/use-connection-route'
 import { docsHref } from '@/lib/docs'
@@ -78,8 +73,6 @@ export default function DetectRoute() {
   /** Palette of the answers behind `result`; it arrives after the result and stays null when it cannot be drawn. */
   const [palette, setPalette] = useState<string[] | null>(null)
   const [resultModel, setResultModel] = useState<string | null>(null)
-  const [poll, setPoll] = useState<'open' | ManualAnswer | null>(null)
-  const pollDrawn = useRef(false)
   const [expanded, setExpanded] = useState<Expanded>(null)
   const [errorDetail, setErrorDetail] = useState<string | null>(null)
   /** Turns the rotate icon half a turn per rotation. */
@@ -127,9 +120,6 @@ export default function DetectRoute() {
   }
 
   function replaceChallenges(next: Challenge[]) {
-    // Poll answers describe only the prompts that were on screen when the user answered.
-    pollDrawn.current = false
-    setPoll(null)
     challengesRef.current = next
     setChallenges(next)
   }
@@ -218,8 +208,6 @@ export default function DetectRoute() {
   async function sampleOne(index: number, requestConfig: WebApiConfig, controller: AbortController, route: client.Route): Promise<boolean> {
     const current = () => mounted.current && runs.current.get(index) === controller
     if (!current()) return false
-    const apiHost = route.kind === 'proxy' && route.endpoint === SITE_PROXY && apiStatsEnabled()
-      ? apiHostname(requestConfig.baseUrl) : undefined
     let accepted = false
     let startedAt: number | undefined
 
@@ -243,7 +231,7 @@ export default function DetectRoute() {
       if ((state === 'done' || state === 'capped') && challenge.text.trim()) {
         accepted = true
         sampled.current[index] = requestConfig
-        patch(index, { text: challenge.text, apiHost, draftText: undefined, state, elapsedMs, throughput: challenge.throughput, errorCode: undefined, httpStatus: undefined, errorText: undefined })
+        patch(index, { text: challenge.text, draftText: undefined, state, elapsedMs, throughput: challenge.throughput, errorCode: undefined, httpStatus: undefined, errorText: undefined })
         setResult(null)
       } else {
         const previous = samplesRef.current[index]
@@ -269,19 +257,6 @@ export default function DetectRoute() {
     return accepted
   }
 
-  // An edited reply or a mix of upstreams cannot be attributed to one API host.
-  function sampledHost(analysis: Analysis): string | undefined {
-    if (!apiStatsEnabled() || !apiHostname(config.baseUrl)) return
-    let host: string | undefined
-    for (const { index, accepted } of analysis.diagnostics) {
-      if (!accepted) continue
-      const { apiHost } = samplesRef.current[index]
-      if (!apiHost || sampled.current[index]?.model !== config.model || (host && host !== apiHost)) return
-      host = apiHost
-    }
-    return host
-  }
-
   async function verify() {
     if (verifying.current || runs.current.size || !mounted.current || !samplesRef.current.some(sample => sample.text.trim())) return
     const token = {}
@@ -298,13 +273,6 @@ export default function DetectRoute() {
       const model = mode === 'api' ? config.model : null
       setResultModel(model)
       setResult(analysis)
-      if (model) {
-        const apiHost = sampledHost(analysis)
-        if (apiHost) void trackDetection(model, analysis, { apiHost })
-      }
-      if (mode === 'manual' && poll && poll !== 'open') void trackDetection(poll.model, analysis, { source: poll.source })
-      pollDrawn.current = true
-      setPoll(null)
       // The palette only illustrates the result; a failed download leaves it out without delaying the ranking.
       client.answerPalette(outputs, analysis).then(cells => {
         if (mounted.current && generation.current === run) setPalette(cells)
@@ -375,7 +343,7 @@ export default function DetectRoute() {
 
   function edit(i: number, text: string) {
     if (runs.current.has(i) || verifying.current) return
-    patch(i, { text, apiHost: undefined, draftText: undefined, state: 'idle', errorCode: undefined, httpStatus: undefined, errorText: undefined, elapsedMs: undefined, throughput: undefined })
+    patch(i, { text, draftText: undefined, state: 'idle', errorCode: undefined, httpStatus: undefined, errorText: undefined, elapsedMs: undefined, throughput: undefined })
     setResult(null)
   }
 
@@ -417,7 +385,6 @@ export default function DetectRoute() {
       tokenizer.stop()
       if (expanded === 'tokenizer') setExpanded(null)
     }
-    setPoll(null)
     setMode(next)
   }
 
@@ -431,23 +398,12 @@ export default function DetectRoute() {
     document.getElementById('tokenizer-trigger')?.focus({ preventScroll: true })
   }
 
-  function onThirdCopy() {
-    if (pollDrawn.current || challengesRef.current !== challenges || verifying.current) return
-    pollDrawn.current = true
-    if (!offerManualPoll()) return
-    setPoll('open')
-    trackEvent('manual-poll-view', { web_commit: __BUILD__.commit ?? 'unknown' })
-  }
-
   function renderSample(index: number, collapsible = false) {
-    const manualThird = index === 2 && mode === 'manual' && !collapsible
     // Keyed by slot, so a new prompt crossfades inside the card that stays.
     return <SampleCard
       key={index}
       index={index}
       challenge={challenges[index]}
-      onCopied={manualThird ? onThirdCopy : undefined}
-      poll={manualThird && poll === 'open' && <ManualPoll onAnswer={setPoll} onDismiss={() => setPoll(null)} />}
       sample={samples[index]}
       mode={mode}
       canSample={canSample}
@@ -484,7 +440,6 @@ export default function DetectRoute() {
           </button>
         </div>
         <div className="fp-cli-resources">
-          <SponsorLink slot="promo" />
           <span className="fp-cli-links">
             <a href={docsHref(i18n.locale, 'cli/detect')} target="_blank" rel="noopener noreferrer" className="fp-cli-link">
               <span className="sm:hidden">{t('detect.cliGuideShort')}</span>
