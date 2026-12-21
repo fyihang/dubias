@@ -67,7 +67,7 @@ Windows 下 Codex CLI 模式需用 `--codex-cli-path` 显式指定原生 `codex.
 ```sh
 npm install lmfpd-sdk                             # TypeScript（Node.js ≥ 22 / Bun ≥ 1.5.0）
 cargo add lmfpd                                   # Rust
-go get github.com/Ikaleio/dubias/sdk/go@latest    # Go ≥ 1.23
+go get github.com/fyihang/dubias/sdk/go@latest    # Go ≥ 1.23
 pip install lmfpd                                 # Python ≥ 3.10
 ```
 

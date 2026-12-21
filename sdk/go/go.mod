@@ -1,4 +1,4 @@
-module github.com/Ikaleio/dubias/sdk/go
+module github.com/fyihang/dubias/sdk/go
 
 go 1.23
 

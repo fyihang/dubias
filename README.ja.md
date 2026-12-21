@@ -67,7 +67,7 @@ Windows で Codex CLI を使う場合は、`--codex-cli-path` で `codex.exe` �
 ```sh
 npm install lmfpd-sdk                             # TypeScript (Node.js 22+ または Bun 1.5.0+)
 cargo add lmfpd                                   # Rust
-go get github.com/Ikaleio/dubias/sdk/go@latest    # Go 1.23+
+go get github.com/fyihang/dubias/sdk/go@latest    # Go 1.23+
 pip install lmfpd                                 # Python 3.10+
 ```
 
