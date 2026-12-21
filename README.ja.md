@@ -12,12 +12,12 @@
 [![npm SDK](https://img.shields.io/npm/v/lmfpd-sdk?logo=npm&label=lmfpd-sdk&color=cb3837)](https://www.npmjs.com/package/lmfpd-sdk)
 [![crates.io](https://img.shields.io/crates/v/lmfpd?logo=rust&label=crates.io)](https://crates.io/crates/lmfpd)
 [![PyPI](https://img.shields.io/pypi/v/lmfpd?logo=pypi&logoColor=white&label=PyPI)](https://pypi.org/project/lmfpd/)
-[![Web](https://img.shields.io/badge/Web-lm.ikale.io-0ea5e9)](https://lm.ikale.io)
-[![Docs](https://img.shields.io/badge/Docs-lm.ikale.io%2Fdocs-6366f1)](https://lm.ikale.io/docs/en)
+[![Web](https://img.shields.io/badge/Web-lm.occ.top-0ea5e9)](https://lm.occ.top)
+[![Docs](https://img.shields.io/badge/Docs-lm.occ.top%2Fdocs-6366f1)](https://lm.occ.top/docs/en)
 [![Bun](https://img.shields.io/badge/Bun-1.5.0-000?logo=bun)](https://bun.sh)
-[![License](https://img.shields.io/badge/license-MIT-22c55e)](./LICENSE)
+[![License](https://img.shields.io/badge/license-MITNC--1.0-red.svg)](./LICENSE)
 
-[ウェブで検出](https://lm.ikale.io) · [ドキュメント](https://lm.ikale.io/docs/en) · [クイックスタート](#クイックスタート) · [コマンドライン](https://lm.ikale.io/docs/en/cli) · [SDK](https://lm.ikale.io/docs/en/sdk) · [検出の仕組み](https://lm.ikale.io/docs/en/principles)
+[ウェブで検出](https://lm.occ.top) · [ドキュメント](https://lm.occ.top/docs/en) · [クイックスタート](#クイックスタート) · [コマンドライン](https://lm.occ.top/docs/en/cli) · [SDK](https://lm.occ.top/docs/en/sdk) · [検出の仕組み](https://lm.occ.top/docs/en/principles)
 
 </div>
 
@@ -25,23 +25,25 @@
 
 ## Dubias とは
 
+このリポジトリは [Ikaleio/dubias](https://github.com/Ikaleio/dubias) のフォークで、[lm.occ.top](https://lm.occ.top) で公開しています。ウェブ版は解析、テレメトリ、手動アンケート、スポンサー広告を使いません。
+
 API の中継サービスやサードパーティのプロバイダーでは、案内されているモデルと実際に応答するモデルが異なることがあります。Dubias はモデルに、1 から 355 までの整数を思いつくままに約 300 個挙げてもらいます。言語モデルが「ランダム」に選ぶ数には偏りがあり、よく選ぶ値や範囲、末尾の数字にはモデルごとに一貫した傾向が見られます。Dubias はこの傾向を「指紋」としてサンプルライブラリと照合し、特徴が近い順に候補を表示します。
 
-- **ウェブ、CLI、SDK** — [ウェブ版](https://lm.ikale.io)では、手元の回答を貼り付けることも、API にリクエストを送ることもできます。コマンドラインツール `fpd` は、進捗のリアルタイム表示、複数回の検出、JSON 出力に対応しています。[SDK](https://lm.ikale.io/docs/en/sdk) を使えば、TypeScript、Rust、Go、Python から、CLI と同じ方法で回答を採点したり、API 経由でモデルを検出したりできます。
+- **ウェブ、CLI、SDK** — [ウェブ版](https://lm.occ.top)では、手元の回答を貼り付けることも、API にリクエストを送ることもできます。コマンドラインツール `fpd` は、進捗のリアルタイム表示、複数回の検出、JSON 出力に対応しています。[SDK](https://lm.occ.top/docs/en/sdk) を使えば、TypeScript、Rust、Go、Python から、CLI と同じ方法で回答を採点したり、API 経由でモデルを検出したりできます。
 - **対応プロトコル** — OpenAI Responses、Chat Completions、Anthropic Messages に対応しています。デフォルトでは SSE で応答をストリーミングします。
 - **サンプルライブラリ** — GPT、Claude、Gemini、Grok、Qwen、DeepSeek などのモデルの回答例をウェブ版で閲覧・エクスポートできます。
 - **トークナイザー探査** — デフォルトではオフです。ウェブ版の API 設定で「トークナイザー探査」をオンにするか、CLI で `--tokenizer` を指定すると、短いリクエストを約 12 件追加で送信します。API のレスポンスに含まれる `usage` のトークン数から、実際に使われているトークナイザーが指定したモデルのものと一致するかを調べます。探査の完了を待たずに検出結果が表示され、探査結果が順位や信頼度に影響することもありません。複数のモデルが同じトークナイザーを使うこともあります。
-- **ウェブ版の接続方式** — 公開 API へのリクエストは、デフォルトで本サイトのプロキシを経由します。「自動」ではブラウザから直接接続を試み、CORS の制約で接続できない場合はプロキシに切り替えます。「直接接続」に固定するほか、[自分でデプロイした Cloudflare Worker](https://lm.ikale.io/docs/en/deployment/worker) も使えます。
+- **ウェブ版の接続方式** — 公開 API へのリクエストは、デフォルトで本サイトのプロキシを経由します。「自動」ではブラウザから直接接続を試み、CORS の制約で接続できない場合はプロキシに切り替えます。「直接接続」に固定するほか、[自分でデプロイした Cloudflare Worker](https://lm.occ.top/docs/en/deployment/worker) も使えます。
 - **データの管理** — `fpd sample` で回答を収集し、`fpd enroll` でライブラリに登録して、`fpd retrain` で検出器をオフラインで再学習します。失敗した試行も含め、過去の記録はすべて残ります。
 
 > [!IMPORTANT]
-> **順位はライブラリに登録されたモデルの中での相対評価です。** 実際に応答したモデルが未登録でも、別のモデルが 1 位になることがあります。スコアや信頼度だけでは、どのモデルが応答したかを断定できません。同じリクエスト設定で何度か試し、ほかの情報と合わせて判断してください。ご利用の前に[免責事項](https://lm.ikale.io/docs/en/disclaimer)をご確認ください。
+> **順位はライブラリに登録されたモデルの中での相対評価です。** 実際に応答したモデルが未登録でも、別のモデルが 1 位になることがあります。スコアや信頼度だけでは、どのモデルが応答したかを断定できません。同じリクエスト設定で何度か試し、ほかの情報と合わせて判断してください。ご利用の前に[免責事項](https://lm.occ.top/docs/en/disclaimer)をご確認ください。
 
 ## クイックスタート
 
 ### ウェブ版
 
-[lm.ikale.io](https://lm.ikale.io) を開き、「手動」または「API」を選びます。各回答には、プロンプトで指定した個数の 55% 以上、かつ最低 80 個の有効な整数が必要です。たとえば、300 個を求めるプロンプトなら 165 個以上です。有効な回答が 1～2 件でも順位は表示できます。信頼度の算出には 3 件すべてが必要です。API モードでトークナイザー探査を有効にすると、探査結果が別に表示されます。
+[lm.occ.top](https://lm.occ.top) を開き、「手動」または「API」を選びます。各回答には、プロンプトで指定した個数の 55% 以上、かつ最低 80 個の有効な整数が必要です。たとえば、300 個を求めるプロンプトなら 165 個以上です。有効な回答が 1～2 件でも順位は表示できます。信頼度の算出には 3 件すべてが必要です。API モードでトークナイザー探査を有効にすると、探査結果が別に表示されます。
 
 ### コマンドライン
 
@@ -81,7 +83,7 @@ const result = await detector.detect({
 console.log(result.error ?? result.analysis!.prediction)
 ```
 
-言語ごとの使用例、パラメーター、結果の各フィールドは [SDK ドキュメント](https://lm.ikale.io/docs/en/sdk)をご覧ください。
+言語ごとの使用例、パラメーター、結果の各フィールドは [SDK ドキュメント](https://lm.occ.top/docs/en/sdk)をご覧ください。
 
 ### ローカル開発
 
@@ -98,22 +100,22 @@ bun run sdk:check    # 共通のテストデータで 4 言語の SDK を検証
 
 ## ドキュメント
 
-ドキュメントは[英語](https://lm.ikale.io/docs/en)と[中国語](https://lm.ikale.io/docs/)で公開しています。[ソースファイル](./docs/content/docs/)もこのリポジトリにあります。
+ドキュメントは[英語](https://lm.occ.top/docs/en)と[中国語](https://lm.occ.top/docs/)で公開しています。[ソースファイル](./docs/content/docs/)もこのリポジトリにあります。
 
 | セクション | 内容 |
 | --- | --- |
-| [ウェブ版](https://lm.ikale.io/docs/en/web) | 回答の収集方法、API 設定、結果の見方、トークナイザー探査、接続方式 |
-| [コマンドライン](https://lm.ikale.io/docs/en/cli) | モデルの検出、トークナイザー探査、サンプリングと再開、ライブラリへの登録、再学習 |
-| [SDK](https://lm.ikale.io/docs/en/sdk) | TypeScript、Rust、Go、Python でのインストール、回答の採点と API 経由の検出、参照データのキャッシュ、API |
-| [検出の仕組み](https://lm.ikale.io/docs/en/principles) | プロンプトと特徴量、順位付け、信頼度の較正、トークナイザー探査 |
-| [デプロイ](https://lm.ikale.io/docs/en/deployment) | Cloudflare Pages、GitHub Pages、Vercel、独自の Worker プロキシ |
-| [リファレンス](https://lm.ikale.io/docs/en/reference/data) | データファイル、変更履歴、プロキシ API |
-| [開発](https://lm.ikale.io/docs/en/development) | プロジェクト構成、デザイン仕様、パッケージ化とリリース |
+| [ウェブ版](https://lm.occ.top/docs/en/web) | 回答の収集方法、API 設定、結果の見方、トークナイザー探査、接続方式 |
+| [コマンドライン](https://lm.occ.top/docs/en/cli) | モデルの検出、トークナイザー探査、サンプリングと再開、ライブラリへの登録、再学習 |
+| [SDK](https://lm.occ.top/docs/en/sdk) | TypeScript、Rust、Go、Python でのインストール、回答の採点と API 経由の検出、参照データのキャッシュ、API |
+| [検出の仕組み](https://lm.occ.top/docs/en/principles) | プロンプトと特徴量、順位付け、信頼度の較正、トークナイザー探査 |
+| [デプロイ](https://lm.occ.top/docs/en/deployment) | Cloudflare Pages、GitHub Pages、Vercel、独自の Worker プロキシ |
+| [リファレンス](https://lm.occ.top/docs/en/reference/data) | データファイル、変更履歴、プロキシ API |
+| [開発](https://lm.occ.top/docs/en/development) | プロジェクト構成、デザイン仕様、パッケージ化とリリース |
 
 ## 謝辞
 
-アルゴリズムの着想と元データの一部を提供してくださった [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) に感謝します。
+このプロジェクトは [Ikaleio/dubias](https://github.com/Ikaleio/dubias) のフォークです。アルゴリズムの着想と元データの一部を提供してくださった [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) に感謝します。
 
 ## ライセンス
 
-[MIT](./LICENSE)
+このフォークは [MITNC-1.0](./LICENSE)（`LicenseRef-MITNC-1.0`）で公開しています。上流の元の MIT 許諾表示は [`LICENSE`](./LICENSE) に残しています。

@@ -81,7 +81,7 @@ export function ResultPanel({ result, palette, anomalous, mode, onReplacePrompts
                 : <AnimatedPercent value={topConfidence} className="text-display-number" />}
               <span className="text-meta text-muted-foreground">{t('detect.confidence')}</span>
               <span className="text-meta text-muted-foreground">
-                {t('detect.resultSourceBefore')}<span className="fp-mono">lm.ikale.io</span>{t('detect.resultSourceAfter')}
+                {t('detect.resultSourceBefore')}<span className="fp-mono">lm.occ.top</span>{t('detect.resultSourceAfter')}
               </span>
             </div>
           </div>

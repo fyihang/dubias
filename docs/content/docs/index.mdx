@@ -18,7 +18,7 @@ import { FlaskConical, Globe, Package, Rocket, Terminal } from 'lucide-react'
 
 ## 功能
 
-- **三种入口**：[网页](https://lm.ikale.io)支持手动粘贴和直连 API；命令行 `fpd` 提供实时终端界面、多轮检测和 JSON 输出；[SDK](./sdk/index.mdx) 让 TypeScript、Rust、Go 和 Python 程序直接评分和检测。
+- **三种入口**：[网页](https://lm.occ.top)支持手动粘贴和直连 API；命令行 `fpd` 提供实时终端界面、多轮检测和 JSON 输出；[SDK](./sdk/index.mdx) 让 TypeScript、Rust、Go 和 Python 程序直接评分和检测。
 - **三种协议**：OpenAI Responses、Chat Completions 和 Anthropic Messages，默认使用 SSE 流式响应。
 - **参考库**：覆盖 GPT、Claude、Gemini、Grok、Qwen、DeepSeek 等常见模型家族。网页的参考库页面可以只读浏览和导出。
 - **分词器探测（可选，默认关闭）**：在 API 配置中打开“分词器探测”，或在命令行加上 `--tokenizer`，检测会多发约 12 个短请求，从接口返回的用量识别上游的分词器（模型把文字切成 token 的规则），并与所填模型核对。结果只作参考：排名和置信度只由数字指纹计算，也不等待探测。很多模型共用同一种分词器，所以分词器一致不能证明模型身份。
@@ -35,4 +35,4 @@ import { FlaskConical, Globe, Package, Rocket, Terminal } from 'lucide-react'
 
 ## 致谢
 
-感谢 [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) 提供了算法思路参考和部分原始数据。项目以 [MIT](https://github.com/fyihang/dubias/blob/main/LICENSE) 许可证发布。
+本仓库是 [Ikaleio/dubias](https://github.com/Ikaleio/dubias) 的分支。感谢 [xqy2006/ModelTrace](https://github.com/xqy2006/ModelTrace) 提供了算法思路参考和部分原始数据。本分支以 [MITNC-1.0](https://github.com/fyihang/dubias/blob/main/LICENSE)（`LicenseRef-MITNC-1.0`）许可证发布；上游原始部分仍保留原 MIT 许可声明。

@@ -39,17 +39,17 @@ The build compiles `api/proxy.ts` to `web/dist/_worker.js` for Cloudflare Pages 
 
 ### Bind the custom domain [step]
 
-First bind `lm.ikale.io` in the Pages project, then confirm that Cloudflare DNS points to the `*.pages.dev` host name of the project. Stop the automatic deployment of the old site only after the static assets on the Pages URL, the JSON/SSE relay of `/api/proxy`, and the custom domain all pass.
+First bind `lm.occ.top` in the Pages project, then confirm that Cloudflare DNS points to the `*.pages.dev` host name of the project. Stop the automatic deployment of the old site only after the static assets on the Pages URL, the JSON/SSE relay of `/api/proxy`, and the custom domain all pass.
 
-The `/api/proxy` path of the custom domain `lm.ikale.io` is served by the [proxy Worker route](#proxy-worker-route) below. The Pages Worker serves only `*.pages.dev` and preview deployments.
+The `/api/proxy` path of the custom domain `lm.occ.top` is served by the [proxy Worker route](#proxy-worker-route) below. The Pages Worker serves only `*.pages.dev` and preview deployments.
 
 ### Proxy Worker route [step]
 
-`wrangler.proxy.jsonc` deploys `api/proxy.ts` as the Worker `lm-fingerpoint-proxy` and binds the route `lm.ikale.io/api/proxy`. Worker routes run before Pages, so this path never reaches the Pages Worker.
+`wrangler.proxy.jsonc` deploys `api/proxy.ts` as the Worker `lm-fingerpoint-proxy` and binds the route `lm.occ.top/api/proxy`. Worker routes run before Pages, so this path never reaches the Pages Worker.
 
 The custom domain does not use the Pages Worker because it treats Pages as an origin. Cloudflare replaces a 502 from the origin with its own error page, so the client never sees the upstream's error message. The custom domain also waits at most 100 seconds for the origin's response headers and then returns 524. A Worker route builds the response itself and skips this origin layer.
 
-After you change `worker/main.js`, push Pages and also run `bun run deploy:proxy` from the repository root. The API token needs account-level Workers Scripts edit permission and Workers Routes edit permission on the `ikale.io` zone.
+After you change `worker/main.js`, push Pages and also run `bun run deploy:proxy` from the repository root. The API token needs account-level Workers Scripts edit permission and Workers Routes edit permission on the `occ.top` zone.
 
 ## Publish with Wrangler
 
@@ -85,4 +85,4 @@ The docs live in `docs/`. They are a React Router SPA, and every page is prerend
 - The detector home page uses one English Open Graph and X card at `/docs/og/detector.png` across all interface languages. The search description remains in Chinese.
 - The static search index `api/search`, plus `llms.txt` and `llms-full.txt`.
 
-`DOCS_BASE` sets the path prefix of the docs. The default is `/docs`, and every path above starts with it. `SITE_ORIGIN` is the public origin of the docs and the detection website, `https://lm.ikale.io` by default, used for absolute URLs in the Open Graph tags of both and in the Markdown versions; set it to the deployment's own origin when you deploy elsewhere, such as Vercel, a Pages preview, or a fork. For local development, use `bun run dev:docs`. To build the docs alone, use `bun run --cwd docs build`.
+`DOCS_BASE` sets the path prefix of the docs. The default is `/docs`, and every path above starts with it. `SITE_ORIGIN` is the public origin of the docs and the detection website, `https://lm.occ.top` by default, used for absolute URLs in the Open Graph tags of both and in the Markdown versions; set it to the deployment's own origin when you deploy elsewhere, such as Vercel, a Pages preview, or a fork. For local development, use `bun run dev:docs`. To build the docs alone, use `bun run --cwd docs build`.
