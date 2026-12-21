@@ -22,7 +22,7 @@ import (
 // DefaultDataURLs are the sources Load tries in order. The second is JSDMirror, a jsDelivr mirror in mainland China
 // serving the lmfpd-data npm package, which has the same layout as the site's /data/.
 var DefaultDataURLs = []string{
-	"https://lm.ikale.io/data/",
+	"https://lm.occ.top/data/",
 	"https://cdn.jsdmirror.com/npm/lmfpd-data@latest/",
 }
 

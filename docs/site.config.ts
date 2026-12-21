@@ -8,7 +8,7 @@
  */
 export const docsBase = normalizeBase(process.env.DOCS_BASE ?? '/docs')
 /** The public origin for absolute URLs in Open Graph tags and the Markdown twins, set with `SITE_ORIGIN`. */
-export const siteOrigin = normalizeOrigin(process.env.SITE_ORIGIN ?? 'https://lm.ikale.io')
+export const siteOrigin = normalizeOrigin(process.env.SITE_ORIGIN ?? 'https://lm.occ.top')
 /**
  * The preview image of the detector's home page, relative to `docsBase`. The docs build renders it next to the pages'
  * images, and web/vite.config.ts points the detector's Open Graph tags at it.
@@ -30,6 +30,6 @@ function normalizeBase(value: string) {
 /** Accepts an origin in any letter case, such as `https://Owner.github.io` from the Pages workflow, and lowercases it. */
 function normalizeOrigin(value: string) {
   const url = new URL(value)
-  if (url.origin !== value.replace(/\/+$/, '').toLowerCase()) throw new Error(`SITE_ORIGIN must be an origin such as "https://lm.ikale.io", got "${value}".`)
+  if (url.origin !== value.replace(/\/+$/, '').toLowerCase()) throw new Error(`SITE_ORIGIN must be an origin such as "https://lm.occ.top", got "${value}".`)
   return url.origin
 }

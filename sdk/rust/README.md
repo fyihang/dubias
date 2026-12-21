@@ -3,7 +3,7 @@
 Language-model fingerprint detection: offline scoring of saved replies, challenge generation, and one-round live
 detection. Native port of the TypeScript SDK; results match it within 1e-9 (see `sdk/conformance`).
 
-Documentation: https://lm.ikale.io/docs/en/sdk
+Documentation: https://lm.occ.top/docs/en/sdk
 
 ## Install and build
 
@@ -20,7 +20,7 @@ Every call is blocking.
 
 `Detector::load(&LoadOptions)` is the only entry point. `LoadOptions` has three fields:
 
-- `sources: Vec<String>`, default `DEFAULT_DATA_URLS`. The defaults are `https://lm.ikale.io/data/`, then the
+- `sources: Vec<String>`, default `DEFAULT_DATA_URLS`. The defaults are `https://lm.occ.top/data/`, then the
   mainland-China mirror `https://cdn.jsdmirror.com/npm/lmfpd-data@latest/`, tried in order. A single source that is
   not an `http(s)://` URL is a local directory holding `unified_bank.json` and `shared_detector.bin`, such as
   `projects/data` or a `fpd retrain --data-dir` output. A local directory is read as is, with no cache and no network.
@@ -86,3 +86,7 @@ the returned sample. A state can repeat, so do not expect one event per state.
 
 Calls never overlap: they are serialized by a mutex but run on the worker threads, so a slow callback slows sampling.
 A panic in the callback is not caught; it propagates out of `detect_with` with its original payload.
+
+## License
+
+This crate is licensed under MITNC-1.0 (`LicenseRef-MITNC-1.0`). See [`LICENSE`](./LICENSE). The original upstream MIT notice is preserved there.

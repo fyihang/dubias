@@ -28,7 +28,7 @@ Open the Worker address in a browser. A working Worker answers `{"service":"dubi
 
 ## Configuration
 
-`ALLOWED_ORIGINS` lists the web pages that may call the Worker from a browser. Each entry is an origin, the protocol, domain, and port of a page address, such as `https://example.com`; a URL copied from the address bar also works, since the Worker keeps only its origin and ignores the path and letter case. Separate entries with commas; `*` allows any page. The default is `https://lm.ikale.io`, which also applies when the variable is missing, as after a Playground deployment. If you only use the Worker from lm.ikale.io, change nothing. If you host the web app yourself, add its origin. The origin of a GitHub Pages site is `https://<username>.github.io`, without the repository name.
+`ALLOWED_ORIGINS` lists the web pages that may call the Worker from a browser. Each entry is an origin, the protocol, domain, and port of a page address, such as `https://example.com`; a URL copied from the address bar also works, since the Worker keeps only its origin and ignores the path and letter case. Separate entries with commas; `*` allows any page. The default is `https://lm.occ.top`, which also applies when the variable is missing, as after a Playground deployment. If you only use the Worker from lm.occ.top, change nothing. If you host the web app yourself, add its origin. The origin of a GitHub Pages site is `https://<username>.github.io`, without the repository name.
 
 With the button, edit `vars` in `wrangler.json` in your new repository. With Wrangler, edit `worker/wrangler.json` and deploy again. Every deployment applies that file and replaces values changed in the dashboard. After a Playground deployment, set the variable in the Cloudflare dashboard under Settings → Variables and Secrets.
 
@@ -55,7 +55,7 @@ The Worker forwards no cookies and stores no keys, and cancelling a request in t
 
 ## Request format
 
-Clients other than the web app can call the Worker too. `GET` returns the health check shown above, `OPTIONS` answers the browser's CORS preflight (204 for an allowed origin, 403 otherwise), and `POST` forwards an API request. A `POST` carries `Authorization: Bearer <API key>` and the JSON body `{ "url", "format", "body" }`, where `url` is the complete API endpoint. To list models, send the same `POST` with `"method": "GET"` and a `url` that ends in `/models`; `after_id` is an optional pagination cursor that the Worker adds as a query parameter, named `after_id` by default or one of `starting_after`, `page_token`, `pageToken`, or `cursor` when `after_param` is set to that name. JSON and streamed (SSE) responses come back unchanged. When the API answers with a success status but sends something else, usually a web page because the address has a wrong path, the Worker returns 502 with `"code": "upstream_not_api"` in its error object. For Messages requests, the Worker sends the key as `x-api-key` with `anthropic-version: 2023-06-01`, and adds `anthropic-beta: fast-mode-2026-02-01` when `body` contains `speed`. The full schema is in the [proxy API reference](https://lm.ikale.io/docs/en/reference/proxy-api).
+Clients other than the web app can call the Worker too. `GET` returns the health check shown above, `OPTIONS` answers the browser's CORS preflight (204 for an allowed origin, 403 otherwise), and `POST` forwards an API request. A `POST` carries `Authorization: Bearer <API key>` and the JSON body `{ "url", "format", "body" }`, where `url` is the complete API endpoint. To list models, send the same `POST` with `"method": "GET"` and a `url` that ends in `/models`; `after_id` is an optional pagination cursor that the Worker adds as a query parameter, named `after_id` by default or one of `starting_after`, `page_token`, `pageToken`, or `cursor` when `after_param` is set to that name. JSON and streamed (SSE) responses come back unchanged. When the API answers with a success status but sends something else, usually a web page because the address has a wrong path, the Worker returns 502 with `"code": "upstream_not_api"` in its error object. For Messages requests, the Worker sends the key as `x-api-key` with `anthropic-version: 2023-06-01`, and adds `anthropic-beta: fast-mode-2026-02-01` when `body` contains `speed`. The full schema is in the [proxy API reference](https://lm.occ.top/docs/en/reference/proxy-api).
 
 | Protocol | `format` | `url` ends in | Command line `-a` |
 | --- | --- | --- | --- |
@@ -68,4 +68,8 @@ For Gemini, send the native request with `contents`. The Worker sends the key in
 
 ## For maintainers
 
-The shared site entry point `api/proxy.ts` runs on Vercel, Cloudflare Pages, and the proxy Worker. It imports `main.js`, as does the Vite dev server, so every deployment runs the same proxy code. `bun run dev:worker` serves the Worker locally at `http://127.0.0.1:8787` and allows the local web app (`http://127.0.0.1:5173` and `http://127.0.0.1:4173`) besides `https://lm.ikale.io`.
+The shared site entry point `api/proxy.ts` runs on Vercel, Cloudflare Pages, and the proxy Worker. It imports `main.js`, as does the Vite dev server, so every deployment runs the same proxy code. `bun run dev:worker` serves the Worker locally at `http://127.0.0.1:8787` and allows the local web app (`http://127.0.0.1:5173` and `http://127.0.0.1:4173`) besides `https://lm.occ.top`.
+
+## License
+
+This fork is licensed under [MITNC-1.0](../LICENSE) (`LicenseRef-MITNC-1.0`). The original upstream MIT notice is preserved in [`LICENSE`](../LICENSE).

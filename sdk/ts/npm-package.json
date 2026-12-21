@@ -2,8 +2,8 @@
   "name": "lmfpd-sdk",
   "description": "Language model fingerprint detection: score saved replies or run a live detection round",
   "type": "module",
-  "license": "MIT",
-  "homepage": "https://lm.ikale.io",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://lm.occ.top",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fyihang/dubias.git"

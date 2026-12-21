@@ -23,7 +23,7 @@ from ._types import LmfpdError
 #: Data sources, tried in order. The mirror is JSDMirror, a jsDelivr mirror in mainland China, serving the
 #: `lmfpd-data` npm package with the same layout as the site's `/data/`.
 DEFAULT_DATA_URLS: tuple[str, ...] = (
-    "https://lm.ikale.io/data/",
+    "https://lm.occ.top/data/",
     "https://cdn.jsdmirror.com/npm/lmfpd-data@latest/",
 )
 # Bump when the bundle layout changes; older SDKs then refuse the data instead of misreading it.

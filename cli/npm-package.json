@@ -2,8 +2,8 @@
   "name": "lmfpd",
   "description": "Model fingerprint detection and reference collection with a live terminal interface",
   "type": "module",
-  "license": "MIT",
-  "homepage": "https://lm.ikale.io",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://lm.occ.top",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/fyihang/dubias.git"

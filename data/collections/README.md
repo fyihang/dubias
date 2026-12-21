@@ -7,3 +7,7 @@
 The [public collection archive](https://github.com/Ikaleio/lm-detector-collections#batches) contains the original sampling requests, responses, attempts and enrollment receipts. The [initial index](https://github.com/Ikaleio/lm-detector-collections/blob/archive-2026-12-05/index.json) lists versioned URLs, SHA-256 checksums and file counts for all 58 batches.
 
 Download the batch you need, verify it with `shasum -a 256 <archive>`, and run `tar --zstd -xf <archive>` from the repository root. The archive restores the original `data/collections/<batch>/` path.
+
+## License
+
+This fork is licensed under [MITNC-1.0](../../LICENSE) (`LicenseRef-MITNC-1.0`). The original upstream MIT notice is preserved in [`LICENSE`](../../LICENSE).

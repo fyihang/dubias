@@ -2,11 +2,11 @@
 name = "lmfpd"
 version = "0.4.0"
 edition = "2024"
-license = "MIT"
+license-file = "LICENSE"
 description = "Language-model fingerprint detection: offline scoring, challenges, and live detection"
 repository = "https://github.com/fyihang/dubias"
-homepage = "https://lm.ikale.io"
-documentation = "https://lm.ikale.io/docs/en/sdk"
+homepage = "https://lm.occ.top"
+documentation = "https://lm.occ.top/docs/en/sdk"
 readme = "README.md"
 keywords = ["llm", "fingerprint", "model-detection"]
 categories = ["api-bindings", "text-processing"]

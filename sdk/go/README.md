@@ -2,7 +2,7 @@
 
 Go SDK for lmfpd, which identifies the language model behind a reply from the numbers it picks. It scores saved replies the same way as `fpd --input --json`, generates challenges, and runs one live detection round against an OpenAI, Anthropic, or Gemini API.
 
-Documentation: https://lm.ikale.io/docs/en/sdk
+Documentation: https://lm.occ.top/docs/en/sdk
 
 ```sh
 go get github.com/fyihang/dubias/sdk/go@latest
@@ -18,7 +18,7 @@ d, err := lmfpd.Load(ctx, lmfpd.LoadOptions{Sources: []string{"projects/data"}})
 ```
 
 - No data ships inside the module, so new or retrained models do not need an SDK release.
-- `LoadOptions.Sources` lists base URLs, tried in order. The default is `DefaultDataURLs`: `https://lm.ikale.io/data/`, then `https://cdn.jsdmirror.com/npm/lmfpd-data@latest/`.
+- `LoadOptions.Sources` lists base URLs, tried in order. The default is `DefaultDataURLs`: `https://lm.occ.top/data/`, then `https://cdn.jsdmirror.com/npm/lmfpd-data@latest/`.
   - Each source serves `bundle.json`, which carries the model list, and the zstd chunks of `shared_detector.bin`.
   - Only the detector is downloaded: about 7.5 MB compressed, 12.5 MB uncompressed. There is no sha256 check.
 - A single source that is not an `http(s)://` URL is a local directory, such as `projects/data` or a `fpd retrain --data-dir` output. `Load` reads its `unified_bank.json` and `shared_detector.bin` as they are, with no cache and no network.
@@ -77,3 +77,7 @@ From `sdk/go`:
 ```sh
 go run ./cmd/conformance "$PWD/../conformance" "$PWD/../../data"
 ```
+
+## License
+
+This fork is licensed under [MITNC-1.0](../../LICENSE) (`LicenseRef-MITNC-1.0`). The original upstream MIT notice is preserved in [`LICENSE`](../../LICENSE).

@@ -120,6 +120,6 @@ export interface LoadOptions {
  * npm package, which has the same layout as the site's `/data/`.
  */
 export const DEFAULT_DATA_URLS: readonly string[] = [
-  'https://lm.ikale.io/data/',
+  'https://lm.occ.top/data/',
   'https://cdn.jsdmirror.com/npm/lmfpd-data@latest/',
 ]
